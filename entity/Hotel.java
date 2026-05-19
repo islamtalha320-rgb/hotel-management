@@ -1,8 +1,4 @@
 package hotelmanagementsystem.entity;
-
-/**
- * Hotel - Data model representing a single hotel guest record.
- */
 public class Hotel {
 
     private String roomId;
@@ -10,15 +6,12 @@ public class Hotel {
     private String days;
     private String roomType;
 
-    // Constructor
     public Hotel(String roomId, String guestName, String days, String roomType) {
         this.roomId = roomId;
         this.guestName = guestName;
         this.days = days;
         this.roomType = roomType;
     }
-
-    // Getters
     public String getRoomId() {
         return roomId;
     }
@@ -35,7 +28,6 @@ public class Hotel {
         return roomType;
     }
 
-    // Setters
     public void setRoomId(String roomId) {
         this.roomId = roomId;
     }
@@ -52,12 +44,10 @@ public class Hotel {
         this.roomType = roomType;
     }
 
-    // Convert object to CSV line
     public String toLine() {
         return roomId + "," + guestName + "," + days + "," + roomType;
     }
 
-    // Create object from CSV line
     public static Hotel fromLine(String line) {
 
         if (line == null)
@@ -71,7 +61,6 @@ public class Hotel {
         return new Hotel(data[0], data[1], data[2], data[3]);
     }
 
-    // Convert to JTable row
     public Object[] toRow() {
         return new Object[] {
                 roomId,
