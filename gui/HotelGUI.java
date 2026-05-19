@@ -29,7 +29,7 @@ public class HotelGUI extends JFrame {
 
         setLayout(new BorderLayout(15, 15));
 
-        // ================= LEFT PANEL =================
+    
         JPanel leftPanel = new JPanel();
         leftPanel.setLayout(new GridLayout(10, 1, 10, 10));
         leftPanel.setBorder(
@@ -59,7 +59,6 @@ public class HotelGUI extends JFrame {
         leftPanel.add(updateBtn);
         leftPanel.add(deleteBtn);
 
-        // ================= TOP PANEL =================
         JPanel topPanel = new JPanel(new BorderLayout(10, 10));
         topPanel.setBorder(
                 BorderFactory.createTitledBorder("Search Guest"));
@@ -71,7 +70,7 @@ public class HotelGUI extends JFrame {
         topPanel.add(searchField, BorderLayout.CENTER);
         topPanel.add(searchBtn, BorderLayout.EAST);
 
-        // ================= TABLE =================
+
         String[] columns = {
                 "Room ID",
                 "Guest Name",
@@ -93,13 +92,12 @@ public class HotelGUI extends JFrame {
 
         JScrollPane scrollPane = new JScrollPane(table);
 
-        // ================= RIGHT PANEL =================
+
         JPanel rightPanel = new JPanel(new BorderLayout(10, 10));
 
         rightPanel.add(topPanel, BorderLayout.NORTH);
         rightPanel.add(scrollPane, BorderLayout.CENTER);
 
-        // ================= BOTTOM PANEL =================
         JPanel bottomPanel = new JPanel(new FlowLayout());
 
         JButton viewBtn = new JButton("View All");
@@ -110,12 +108,9 @@ public class HotelGUI extends JFrame {
         bottomPanel.add(clearBtn);
         bottomPanel.add(exitBtn);
 
-        // ================= MAIN LAYOUT =================
         add(leftPanel, BorderLayout.WEST);
         add(rightPanel, BorderLayout.CENTER);
         add(bottomPanel, BorderLayout.SOUTH);
-
-        // ================= EVENTS =================
 
         addBtn.addActionListener(e -> addHotel());
 
@@ -154,7 +149,7 @@ public class HotelGUI extends JFrame {
             }
         });
 
-        // Create file
+        
         try {
 
             HotelFileIO.createFileIfNotExists();
@@ -171,7 +166,7 @@ public class HotelGUI extends JFrame {
         setVisible(true);
     }
 
-    // ================= VALIDATION =================
+    
 
     private boolean isValidId(String id) {
 
@@ -228,8 +223,6 @@ public class HotelGUI extends JFrame {
         return true;
     }
 
-    // ================= ADD =================
-
     private void addHotel() {
 
         String id = roomIdField.getText().trim();
@@ -263,7 +256,7 @@ public class HotelGUI extends JFrame {
         }
     }
 
-    // ================= UPDATE =================
+
 
     private void updateHotel() {
 
@@ -300,7 +293,7 @@ public class HotelGUI extends JFrame {
         }
     }
 
-    // ================= DELETE =================
+
 
     private void deleteHotel() {
 
@@ -342,7 +335,7 @@ public class HotelGUI extends JFrame {
         }
     }
 
-    // ================= SEARCH =================
+    
 
     private void searchHotel() {
 
@@ -370,7 +363,6 @@ public class HotelGUI extends JFrame {
         }
     }
 
-    // ================= VIEW =================
 
     private void viewAll() {
 
@@ -386,7 +378,7 @@ public class HotelGUI extends JFrame {
         }
     }
 
-    // ================= CLEAR =================
+    
 
     private void clearFields() {
 
@@ -398,8 +390,6 @@ public class HotelGUI extends JFrame {
 
         table.clearSelection();
     }
-
-    // ================= MESSAGE =================
 
     private void showInfo(String msg) {
 
