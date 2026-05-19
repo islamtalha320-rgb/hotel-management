@@ -12,7 +12,6 @@ public class HotelFileIO {
     private static final String TEMP_FILE =
             "hotelmanagementsystem/fileio/temp.txt";
 
-    // Create file if not exists
     public static void createFileIfNotExists() throws IOException {
 
         File file = new File(FILE_NAME);
@@ -21,7 +20,7 @@ public class HotelFileIO {
             file.createNewFile();
     }
 
-    // Check duplicate Room ID
+
     public static boolean idExists(String id) {
 
         try (BufferedReader br =
@@ -42,8 +41,6 @@ public class HotelFileIO {
 
         return false;
     }
-
-    // Count records
     public static int countRecords() {
 
         int count = 0;
@@ -65,7 +62,6 @@ public class HotelFileIO {
         return count;
     }
 
-    // Add record
     public static void addHotel(Hotel h) throws IOException {
 
         try (PrintWriter pw = new PrintWriter(
@@ -76,7 +72,6 @@ public class HotelFileIO {
         }
     }
 
-    // Update record
     public static boolean updateHotel(Hotel h) throws IOException {
 
         File inputFile = new File(FILE_NAME);
@@ -127,7 +122,7 @@ public class HotelFileIO {
         return found;
     }
 
-    // Delete record
+
     public static boolean deleteHotel(String id) throws IOException {
 
         File inputFile = new File(FILE_NAME);
@@ -175,7 +170,6 @@ public class HotelFileIO {
         return found;
     }
 
-    // View all records
     public static Object[][] getAllHotels() {
 
         int total = countRecords();
@@ -212,7 +206,6 @@ public class HotelFileIO {
         return rows;
     }
 
-    // Search by Room ID or Guest Name
     public static Object[][] searchHotels(String keyword) {
 
         String kw = keyword.toLowerCase();
